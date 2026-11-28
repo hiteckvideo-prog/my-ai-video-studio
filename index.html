@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My AI Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{text-align:center;padding:20px 0}
+header h1{color:#8b9cff;font-size:27px}
+header p{color:#aab2c8}
+.card{
+ background:#151d30;border:1px solid #293650;
+ border-radius:16px;padding:17px;margin-bottom:16px;
+}
+label{display:block;margin:14px 0 8px;font-weight:bold}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #394663;background:#0d1424;
+ color:white;font-size:15px;
+}
+textarea{height:125px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:linear-gradient(90deg,#6559f5,#a34df0);
+ color:white;font-size:16px;font-weight:bold;
+ margin-top:14px;
+}
+button:active{opacity:.8}
+.preview{
+ width:100%;max-height:250px;object-fit:contain;
+ margin-top:12px;border-radius:10px;display:none;
+}
+.note{color:#9ca9c2;font-size:12px;line-height:1.6}
+#status{color:#9aafff;margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 MY AI VIDEO STUDIO</h1>
+<p>Your Personal AI Video Creator</p>
+</header>
+
+<div class="card">
+<h3>✨ Create Your Video</h3>
+
+<label>Video Prompt</label>
+<textarea id="prompt"
+placeholder="Describe your video scene..."></textarea>
+
+<label>Reference Image</label>
+<input type="file" id="image" accept="image/*">
+<img id="preview" class="preview">
+
+<label>Video Duration</label>
+<select id="duration">
+<option>5 Seconds</option>
+<option>10 Seconds</option>
+<option>15 Seconds</option>
+<option>20 Seconds</option>
+<option>30 Seconds</option>
+</select>
+
+<label>Video Format</label>
+<select id="ratio">
+<option value="9:16">9:16 Portrait</option>
+<option value="16:9">16:9 Landscape</option>
+<option value="1:1">1:1 Square</option>
+</select>
+
+<label>Output Quality</label>
+<select id="quality">
+<option>1080p</option>
+<option>2K</option>
+<option>4K</option>
+</select>
+
+<button onclick="generate()">🚀 Generate Video</button>
+<div id="status"></div>
+<p class="note">
+AI generation requires a connected video-generation
+API. The quality selector is an output preference,
+not a guarantee of native generation resolution.
+</p>
+</div>
+
+<div class="card">
+<h3>📥 Your Generated Video</h3>
+<video id="result" controls
+style="width:100%;display:none"></video>
+<a id="download" style="display:none;color:#aab2ff"
+download="my-video.mp4">Download Video</a>
+</div>
+
+<script>
+const image = document.getElementById("image");
+const preview = document.getElementById("preview");
+
+image.addEventListener("change",()=>{
+ const file=image.files[0];
+ if(!file)return;
+ preview.src=URL.createObjectURL(file);
+ preview.style.display="block";
+});
+
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const status=document.getElementById("status");
+
+ if(!prompt){
+  status.textContent="Please enter your video prompt.";
+  return;
+ }
+
+ status.textContent=
+ "Your settings are ready. Video API connection is not configured yet.";
+}
+</script>
+
+</body>
+</html>
